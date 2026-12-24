@@ -21,12 +21,16 @@ export function presentation(rows, growth) {
   const scenes=[...document.querySelectorAll('.scene')]
   let lastScroll=window.scrollY
   let index=-1, started=false, target=0, pending=false, raf=0
-  const duration=60
+  const duration=Number(range.max)
+  const closingAt=60
   const span=()=>story.offsetHeight-stage.offsetHeight
   const yFor=t=>story.offsetTop+t/duration*span()
   function draw(t){
     range.value=t
-    find('#time').textContent=t>=59.96?'1:00':'0:'+String(Math.floor(t)).padStart(2,'0')
+    const seconds=Math.floor(t+.03)
+    find('#time').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+    find('#screen').setAttribute('aria-label',t>=closingAt?'Explore financials':'Play or pause the film')
+    find('#scroll').lastChild.textContent=t>=closingAt?'Explore financials':'Scroll through film'
     range.style.setProperty('--done',t/duration*100+'%')
     const next=chapters.findLastIndex(([at])=>t>=at)
     if(index===next)return
@@ -52,15 +56,16 @@ export function presentation(rows, growth) {
   function scrub(t,movePage){
     reveal()
     film.pause()
-    target=Math.min(59.97,Math.max(0,t))
+    target=Math.min(duration-.03,Math.max(0,t))
     draw(target)
     syncFrame()
     if(movePage)window.scrollTo(0,yFor(target))
   }
   function onScroll(){
     pending=false
-    const t=Math.max(0,Math.min(59.97,(scrollY-story.offsetTop)/span()*duration))
+    const t=Math.max(0,Math.min(duration-.03,(scrollY-story.offsetTop)/span()*duration))
     if(!started && t===0)return
+    if(film.ended && t>=duration-.04)return
     if(!film.paused && Math.abs(scrollY-lastScroll)<2)return
     if(Math.abs(t-target)>.02 || !film.paused)scrub(t,false)
   }
@@ -76,7 +81,7 @@ export function presentation(rows, growth) {
   async function toggle(){
     if(!film.paused){film.pause();return}
     reveal()
-    if(target>59.85){target=0;film.currentTime=0}
+    if(target>duration-.15){target=0;film.currentTime=0}
     try {
       await film.play()
     } catch(error) {
@@ -95,14 +100,23 @@ export function presentation(rows, growth) {
     play.querySelector('span').textContent=film.ended?'Replay story':'Play story'
     play.querySelector('path').setAttribute('d','M2 1L15 8 2 15Z')
   }
-  film.onended=()=>{draw(duration);target=duration}
+  film.onended=()=>{
+    target=duration
+    draw(duration)
+    window.scrollTo(0,yFor(duration))
+  }
   film.onloadeddata=syncFrame
   film.onseeked=()=>{
     if(film.controls){target=film.currentTime;draw(target);window.scrollTo(0,yFor(target))}
     else syncFrame()
   }
   film.onerror=()=>find('#fallback').hidden=false
-  play.onclick=find('#screen').onclick=toggle
+  play.onclick=toggle
+  find('#screen').onclick=()=>{
+    if(target<closingAt)return toggle()
+    film.pause()
+    find('#financials').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
+  }
   range.oninput=()=>scrub(Number(range.value),true)
   sound.onclick=()=>{
     film.muted=!film.muted

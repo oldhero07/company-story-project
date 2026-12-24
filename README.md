@@ -2,7 +2,7 @@
 
 [Watch the live presentation](https://tarangini-company-story.solarturtle256.chatgpt.site) · [Play the MP4](https://tarangini-company-story.solarturtle256.chatgpt.site/story.mp4)
 
-A single-page story of a fictional Indian company, from its 2016 incorporation through its 2025 filings. Scroll forward or backward through a 60-second captioned film, or choose Play story to hear the narration. Below the story, select any financial year, compare coverage and inspect the evidence in the filing timeline.
+A single-page story of a fictional Indian company, from its 2016 incorporation through its 2025 filings. Scroll forward or backward through a 63-second captioned film, or choose Play story to hear the narration. Below the story, select any financial year, compare coverage and inspect the evidence in the filing timeline.
 
 [Film storyboard](previews/film.jpg) · [Notebook](notebooks/company_data_analysis.ipynb) · [Desktop preview](previews/desktop.png) · [Mobile preview](previews/mobile.png) · [Chapter preview](previews/chapter.png) · [Financials](previews/financials.png) · [Analysis](data_analysis.md)
 
@@ -21,7 +21,7 @@ Run `node --test` with Node 22 or later for calculation and data checks.
 - [story.json](site/story.json) contains the editorial timeline and explanations based on [the analysis](data_analysis.md). These are specific to this company and period. Review the copy whenever the source changes.
 - [app.js](site/app.js) presents fiscal years by ending year, with a separate filing-date timeline. It compares FY 2022–23 and FY 2024–25 directly because the intervening year's unit is uncertain. The chart keeps the reported values.
 - [presentation.js](site/presentation.js) maps scroll distance to video time. During playback the video controls the page. Scrolling pauses narration and lets the reader move to a particular frame. The opening conveyor loop respects reduced motion.
-- [render.py](film/render.py) draws 12 timed scenes in Python, with captions and an AI-generated English narration track. The film is a snapshot of the supplied filings. Review the script and render it again if the source changes.
+- [render.py](film/render.py) draws 12 timed scenes and a closing card in Python, with captions and an AI-generated English narration track. The film is a snapshot of the supplied filings. Review the script and render it again if the source changes.
 - The [notebook](notebooks/company_data_analysis.ipynb) uses a snapshot of the original filings and includes its own assertions. Its Python dependencies are NumPy, pandas, matplotlib and IPython.
 
 The tests reconcile the 19 records to 18 distinct IDs and check their filing years against the timeline. They also cover the loan date discrepancy, unit conversions, missing data, conflicts, revisions and the two-year growth rate.

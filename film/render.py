@@ -1,4 +1,4 @@
-"""Render a 60-second, seekable company film using timed, procedural animation."""
+"""Render a 63-second, seekable company film using timed, procedural animation."""
 from functools import lru_cache
 from math import sin, cos, pi
 from pathlib import Path
@@ -178,7 +178,23 @@ def frame(t):
         if j<=i:line([(x,862),(x+56*(1 if j<i else u/5),862)],lime,5)
     return im
 
+def closing_card():
+    global d
+    im=bg.copy()
+    d=ImageDraw.Draw(im)
+    label(450,85,'TARANGINI PACKAGING   /   2016–2025',24,forest,'mono')
+    d.ellipse((295,389,605,427),'#bacc87')
+    parcel(450,293,1.02)
+    label(450,515,'Scroll for more',90,ink,'book')
+    label(450,607,'Explore the financials and filings below.',35,forest)
+    d.circle((450,751),65,ink)
+    line([(450,720),(450,780)],cream,8)
+    line([(422,754),(450,782),(478,754)],cream,8)
+    return im
+
 if __name__=='__main__':
+    card=closing_card()
+    card.save(ROOT/'previews/closing.png')
     if '--proof' in sys.argv:
         proof=Image.new('RGB',(1200,900))
         for i in range(12):
@@ -189,4 +205,5 @@ if __name__=='__main__':
         cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','900x900','-r',str(FPS),'-i','-','-i',str(ROOT/'film/voice.m4a'),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','21','-g','12','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',str(SITE/'story.mp4')]
         with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
             for n in range(60*FPS):proc.stdin.write(frame(n/FPS).tobytes())
+            for _ in range(3*FPS):proc.stdin.write(card.tobytes())
         if proc.returncode:raise SystemExit(proc.returncode)
