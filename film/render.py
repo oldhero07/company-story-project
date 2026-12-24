@@ -98,7 +98,7 @@ captions=[
 ('A year later, the filing says','just ₹8.91 lakh.'),
 ('That unit could be wrong. Keep the figure','and compare the years on either side.'),
 ('Sales reached ₹11.25 crore.','That’s 76% growth in two years.')]
-titles=['The sales puzzle','Tarangini Packaging','Starting capital','A first profit','15,000 new shares','Back in the red','A missing year','Revised accounts','Annual revenue','A unit to check','Compare two years','The clearer picture']
+titles=['The sales puzzle','Tarangini Packaging','Starting capital','A first profit','15,000 new shares','Back in the red','A change on the board','Revised accounts','Annual revenue','A unit to check','Compare two years','The clearer picture']
 dates=['2024–25','2016–25','JUL 2016','2016–18','FEB 2019','2019–20','2020–21','2021–22','2022–23','2023–24','2022–25','2022–25']
 def frame(t):
     global d
@@ -143,15 +143,20 @@ def frame(t):
             label(x,y,'1,000',25,cream,'mono')
         label(450,563,'₹45 lakh',82,ink,'book')
     if i==6:
-        for j,yr in enumerate(['2019–20','2020–21','2021–22']):
-            x=180+j*270
-            y=425+50*(1-ease((u-j*.35)/.8))
-            d.rounded_rectangle((x-117,y-140,x+117,y+140),20,cream if j!=1 else amber,ink,2)
-            label(x,y-84,yr,28,ink,'bold')
-            if j==1:label(x,y+40,'?',int(96+10*sin(u*3)),ink,'book')
-            else:
-                for k in range(4):line([(x-73,y-14+k*32),(x+73-k*10,y-14+k*32)],muted,7)
-        pill(450,627,'No accounts supplied')
+        outgoing, incoming = rows['S1130'], rows['S1131']
+        assert outgoing['filed']==incoming['filed']=='2020-12-02'
+        assert outgoing['form']=='Director left' and incoming['form']=='Director joined'
+        pill(450,269,'Filed 2 December 2020')
+        for j,(director,action,color) in enumerate([(outgoing,'Left the board',amber),(incoming,'Joined the board',lime)]):
+            x=255+390*j
+            y=478+55*(1-ease((u-j*.35)/.75))
+            d.rounded_rectangle((x-180,y-157,x+180,y+157),24,cream,ink,2)
+            d.circle((x,y-83),45,forest)
+            d.circle((x,y-96),15,color)
+            d.pieslice((x-29,y-78,x+29,y-25),180,360,color)
+            label(x,y+3,director['name'],39,ink,'book')
+            pill(x,y+65,action,color,ink)
+            label(x,y+122,director['id'],23,muted,'mono')
     if i==7:
         q=ease((u-1.2)/.9)
         doc(450-850*q,442-45*q,'S1166','ORIGINAL','₹31.5 lakh','Reported profit')

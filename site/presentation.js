@@ -8,7 +8,7 @@ export function presentation(rows, growth) {
   const chapters = [
     [0,'Overview'],
     [10,'2016 – 2019','The first','profit','Two directors started with ₹1 lakh in capital. A ₹3.1 lakh loss turned into a ₹4.1 lakh profit the following year. New shares raised ₹45 lakh in February 2019.'],
-    [25,'2019 – 2021','A loss and a','missing year','Tarangini lost ₹22.6 lakh in 2019–20. The next year’s accounts are missing. The timing of the recovery is still unknown.'],
+    [25,'2019 – 2021','A change on','the board','Tarangini lost ₹22.6 lakh in 2019–20. Filings dated 2 December 2020 record Arvind Rao leaving the board and Farah Khan joining. Accounts for 2020–21 are missing.'],
     [35,'2021 – 2023','Back in','profit','The revised filing lowered profit from ₹31.5 lakh to ₹29.8 lakh. A year later, profit reached ₹54 lakh on sales of ₹6.38 crore.'],
     [45,'2023 – 2025','A unit worth','checking','The filing says ₹8.91 lakh. The unit could be wrong, so we kept the reported amount and compared sales two years apart. '+(growth==null?'':'Revenue grew '+growth.toFixed(2)+'% over that period.')]
   ]
