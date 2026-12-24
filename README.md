@@ -1,6 +1,6 @@
 # Tarangini Packaging Private Limited
 
-[Watch the live presentation](https://tarangini-company-story.solarturtle256.chatgpt.site) · [Play the MP4](https://tarangini-company-story.solarturtle256.chatgpt.site/story.mp4)
+[Watch the live presentation](https://oldhero07.github.io/company-story-project/) · [Play the MP4](https://oldhero07.github.io/company-story-project/story.mp4)
 
 A single-page story of a fictional Indian company, from its 2016 incorporation through its 2025 filings. Scroll forward or backward through a 63-second captioned film, or choose Play story to hear the narration. Below the story, select any financial year, compare coverage and inspect the evidence in the filing timeline.
 
@@ -40,4 +40,4 @@ The report and notebook have HTML reading copies under `site/research` generated
 
 ## Hosting
 
-The public presentation is hosted on ChatGPT Sites. Changes to this repository do not update that deployment automatically. The [workflow](.github/workflows/pages.yml) tests pushes and pull requests. To deploy an additional copy on GitHub Pages, select GitHub Actions as the Pages source and run the workflow manually on `main`. Only `site/` is deployed.
+The public presentation is hosted on GitHub Pages. The [workflow](.github/workflows/pages.yml) tests pushes and pull requests, then deploys `site/` from `main`. Changes on other branches are tested without being published.
