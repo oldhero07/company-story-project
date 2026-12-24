@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112818">
+<title>Tarangini Packaging • FileSure Company Stories</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<div id="story">
+<div class="stage">
+<header>
+<a class="logo" href="#story"><svg width="30" height="32" viewBox="0 0 32 34" aria-hidden="true"><path fill="currentColor" d="M0 8 17 0l14 6-17 8v19L0 26zM17 16 31 9v7l-14 7zm0 10 10-5v6l-10 5z"/></svg>FileSure</a>
+<nav><a href="#story">Story</a><a href="#financials">Financials</a><a href="#notes">Data notes</a><a href="#research">Research</a></nav>
+<a href="#timeline" class="pill">View filings <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+</header>
+<div class="movie">
+<div class="screen">
+<video id="film" playsinline preload="auto" poster="cover.webp" src="story.mp4" aria-label="Tarangini Packaging, a one-minute narrated film with captions"></video>
+<video id="loop" muted loop playsinline preload="auto" aria-hidden="true" src="conveyor.mp4"></video>
+<button id="screen" aria-label="Play or pause the film"></button>
+</div>
+<a id="fallback" hidden href="story.mp4" download>Download the film</a>
+</div>
+<div id="scenes" aria-live="polite">
+<div class="scene active">
+<div class="copy"><div class="tag">Company story <i></i> 2016 – 2025</div>
+<h1>Tarangini <br>Packaging<br><em>Private Limited</em></h1>
+<p id="summary">Loading the company story…</p></div>
+</div>
+</div>
+<div class="controls" hidden>
+<div class="actions">
+<button id="play" class="pill"><svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M2 1L15 8 2 15Z"/></svg><span>Play story</span></button>
+<button id="scroll"><svg width="18" height="25" viewBox="0 0 18 25" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="16" height="23" rx="8"/><path d="M9 6v5"/></svg>Scroll through film</button>
+</div>
+<div class="player"><span id="time">0:00</span>
+<input type="range" id="scrub" min="0" max="60" value="0" step="0.05" aria-label="Story time in seconds">
+<span>1:00</span>
+<button id="sound" aria-label="Mute narration"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button id="expand" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+<div class="pager"><span id="counter">01 / 05</span>
+<button id="prev" aria-label="Previous chapter">←</button><button id="next" aria-label="Next chapter">→</button></div>
+</div>
+</div>
+</div>
+<div id="report" hidden>
+<div class="dark"><section id="financials" class="wrap">
+<div class="tag">Financial performance</div>
+<h2>Nine financial <em>years</em></h2>
+<p id="compare"></p>
+<div class="panel">
+<div class="plot">
+<div class="row"><div id="unit"></div><div class="switch"><button aria-pressed="true">Revenue</button><button aria-pressed="false">Profit</button></div></div>
+<div id="bars"></div>
+<div class="key"><span>Missing accounts</span><span>Check unit</span><span id="loss" hidden>Loss</span></div></div>
+<aside aria-live="polite"></aside>
+</div>
+<p class="hint">Select a year for details. <a href="#notes">Why are some years flagged?</a></p>
+<div id="coverage"></div>
+<p class="hint">Dark marks show available filings by year ending in March. Missing records alone do not establish non-compliance.</p>
+</section></div>
+<section id="timeline" class="wrap">
+<div class="tag">The source records</div>
+<div class="row"><h2>Filing <em>timeline</em></h2><button id="order">Newest first ↓</button></div>
+<p>Grouped by filing date. The events themselves may have happened earlier.</p>
+<div id="years"></div></section>
+<section id="notes" class="wrap"><div class="tag">Reading the numbers</div><h2>Data <em>notes</em></h2><div id="issues"></div></section>
+<section class="wrap" id="research">
+<div class="tag">Source material</div>
+<h2>Behind the <em>story</em></h2>
+<div class="resources">
+<div><small>01 / PYTHON</small><h3>Analysis notebook</h3><p>Follow the calculations, charts and validation checks.</p><a href="research/notebook.html">Read notebook ↗</a><a href="research/company_data_analysis.ipynb" download>Download .ipynb</a></div>
+<div><small>02 / MARKDOWN</small><h3>Analysis report</h3><p>Review the findings, assumptions and filing decisions.</p><a href="research/analysis.html">Read report ↗</a><a href="research/data_analysis.md" download>Download .md</a></div>
+<div><small>03 / PROJECT</small><h3>GitHub</h3><p>Explore the website code, animation renderer and automated tests.</p><a href="https://github.com/oldhero07/company-story-project" target="_blank" rel="noopener">Open repository ↗</a></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap row"><span>Fictional company · Synthetic data · AI narration</span><a href="story.mp4" download>Download film ↓</a><a href="data/filings.json" download>Download filings ↓</a><a href="#story">Back to story ↑</a></div></footer>
+</body></html>

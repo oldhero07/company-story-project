@@ -1,0 +1,8 @@
+.DS_Store
+.env*
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+company-story.html

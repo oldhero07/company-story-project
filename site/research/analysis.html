@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Analysis of the filings</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<style>body{font-family:system-ui,sans-serif;padding:5%;max-width:1050px;margin:auto;line-height:1.6;color:#142918;background:#fffff5}html{background:#fffff5}table,pre{display:block;max-width:100%;overflow:auto}h1,h2{font-family:Georgia,serif;line-height:1.15}td,th{padding:.5rem}th{background:#e8efcf}img{max-width:100%;height:auto}div.cell{overflow:auto}</style></head>
+<body><div style="margin:10px 0 24px"><button onclick="history.length>1?history.back():window.close()" style="padding:10px 16px;border-radius:24px;background:#1c462f;color:white;border:0;cursor:pointer">← Company story</button></div>
+<header id="title-block-header">
+<h1 class="title">Analysis of the filings</h1>
+</header>
+<h1
+id="company-data-analysis--tarangini-packaging-private-limited">Company
+data analysis — Tarangini Packaging Private Limited</h1>
+<p><strong>Purpose:</strong> Handover for the company-story
+website.<br />
+<strong>Source:</strong> <code>filings.json</code>, containing 19 filing
+records and 18 unique filing IDs.<br />
+<strong>Important:</strong> The company, people and every figure are
+fictional (synthetic demonstration data). No independent financial or
+legal verification has been performed.</p>
+<h2 id="1-one-minute-company-story">1. One-minute company story</h2>
+<p>Tarangini Packaging Private Limited's incorporation filing is dated
+July 2016 and reports ₹1 lakh in capital and two directors. Revenue
+increased from ₹18.4 lakh in FY 2016–17 to ₹214.7 lakh in FY 2018–19.
+The company reported a share allotment that raised ₹45 lakh in February
+2019, followed by a loss of ₹22.6 lakh for FY 2019–20. Two loan filings
+for ₹1.2 crore have an unresolved chronology discrepancy. In December
+2020, filings record one director leaving and another joining; FY
+2020–21 accounts are absent from the dataset.</p>
+<p>Revised accounts for FY 2021–22 show a return to reported
+profitability. By FY 2024–25, revenue reached ₹11.246 crore and profit
+₹1.023 crore. Revenue grew 76.27% between FY 2022–23 and FY 2024–25,
+although the intervening FY 2023–24 figures have a possible unit
+inconsistency. Only three annual returns are available; compliance and
+ownership conclusions cannot be established.</p>
+<h2 id="2-final-financial-dataset">2. Final financial dataset</h2>
+<p>Values are normalized to <strong>INR lakhs</strong>. Margin =
+reported profit / revenue × 100. YoY = (current revenue / previous FY
+revenue − 1) × 100. A dash means unavailable or not calculable, not
+zero. The source does not specify the accounting definition of
+profit.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Financial year</th>
+<th>Selected filing ID</th>
+<th>Original unit</th>
+<th style="text-align: right;">Revenue (₹L)</th>
+<th style="text-align: right;">Profit (₹L)</th>
+<th style="text-align: right;">Margin</th>
+<th style="text-align: right;">Revenue YoY</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2016–17</td>
+<td>S1014</td>
+<td>rupees</td>
+<td style="text-align: right;">18.40</td>
+<td style="text-align: right;">-3.10</td>
+<td style="text-align: right;">-16.85%</td>
+<td style="text-align: right;">—</td>
+<td>First recorded period; duration unverified</td>
+</tr>
+<tr class="even">
+<td>2017–18</td>
+<td>S1042</td>
+<td>lakhs</td>
+<td style="text-align: right;">96.40</td>
+<td style="text-align: right;">4.10</td>
+<td style="text-align: right;">4.25%</td>
+<td style="text-align: right;">+423.91%</td>
+<td>Large growth; first-period comparison caveat</td>
+</tr>
+<tr class="odd">
+<td>2018–19</td>
+<td>S1081</td>
+<td>lakhs</td>
+<td style="text-align: right;">214.70</td>
+<td style="text-align: right;">18.20</td>
+<td style="text-align: right;">8.48%</td>
+<td style="text-align: right;">+122.72%</td>
+<td>Duplicate consolidated</td>
+</tr>
+<tr class="even">
+<td>2019–20</td>
+<td>S1129</td>
+<td>lakhs</td>
+<td style="text-align: right;">198.30</td>
+<td style="text-align: right;">-22.60</td>
+<td style="text-align: right;">-11.40%</td>
+<td style="text-align: right;">-7.64%</td>
+<td>Reported loss</td>
+</tr>
+<tr class="odd">
+<td>2020–21</td>
+<td>—</td>
+<td>—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Missing accounts</td>
+</tr>
+<tr class="even">
+<td>2021–22</td>
+<td>S1171</td>
+<td>lakhs</td>
+<td style="text-align: right;">412.90</td>
+<td style="text-align: right;">29.80</td>
+<td style="text-align: right;">7.22%</td>
+<td style="text-align: right;">—</td>
+<td>Revised; preceding FY missing</td>
+</tr>
+<tr class="odd">
+<td>2022–23</td>
+<td>S1204</td>
+<td>crores</td>
+<td style="text-align: right;">638.00</td>
+<td style="text-align: right;">54.00</td>
+<td style="text-align: right;">8.46%</td>
+<td style="text-align: right;">+54.52%</td>
+<td>Converted from 6.38 / 0.54 crore</td>
+</tr>
+<tr class="even">
+<td>2023–24</td>
+<td>S1239</td>
+<td>lakhs</td>
+<td style="text-align: right;">8.91</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">8.64%</td>
+<td style="text-align: right;">-98.60%</td>
+<td>Reported; possible unit error</td>
+</tr>
+<tr class="odd">
+<td>2024–25</td>
+<td>S1266</td>
+<td>lakhs</td>
+<td style="text-align: right;">1124.60</td>
+<td style="text-align: right;">102.30</td>
+<td style="text-align: right;">9.10%</td>
+<td style="text-align: right;">+12521.77%</td>
+<td>YoY affected by uncertain prior year</td>
+</tr>
+</tbody>
+</table>
+<h3 id="normalization-and-record-selection-rules">Normalization and
+record-selection rules</h3>
+<ul>
+<li>Preserve all 19 raw records and their original values, units, date
+strings, IDs and notes. Create separate normalized/audited views and a
+one-row-per-FY financial view.</li>
+<li>Convert rupees to lakhs by dividing by 100,000; lakhs remain
+unchanged; crores multiply by 100. Fields ending in <code>_inr</code>
+are treated as rupees. Retain source units and unrounded numeric values
+for traceability.</li>
+<li>Parse both YYYY-MM-DD and DD/MM/YYYY dates to ISO YYYY-MM-DD. S1081
+occurs twice, but the records are equivalent after date normalization;
+consolidate for analysis only.</li>
+<li>Where two distinct Accounts filings relate to the same FY, use the
+latest only when there is an explicit revision indication and no
+unresolved conflict. S1171 (15 Dec 2022, marked Revised) is
+provisionally selected over S1166 (27 Oct 2022). Keep both in history.
+Do not silently resolve ambiguous duplicates or revisions.</li>
+<li>Maintain a complete April–March financial-year index from 2016–17
+through 2024–25, with a null row for 2020–21. Do not fill missing
+financial values or interpolate them.</li>
+<li>Use reported financial year for financial trends, normalized filing
+date for timelines. Dates with missing FY are not assigned a reported FY
+based on filing date.</li>
+<li>Store amounts as numbers and round only for display. Use Indian
+currency formatting consistently, with explicit units.</li>
+</ul>
+<h2 id="3-anomalies-and-decisions">3. Anomalies and decisions</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Issue / evidence</th>
+<th>Decision and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1081: same ID, financial values and date expressed as 29/10/2019
+and 2019-10-29</td>
+<td>Equivalent duplicate; show one financial observation, retain both
+raw rows.</td>
+</tr>
+<tr class="even">
+<td>S1166 vs S1171: FY 2021–22 original ₹402.9L revenue / ₹31.5L profit;
+explicitly revised filing ₹412.9L / ₹29.8L</td>
+<td>Use revised amounts (+₹10L revenue, −₹1.7L profit); keep original
+and revision provenance. No independent revision linkage verified.</td>
+</tr>
+<tr class="odd">
+<td>FY 2017–18 revenue grew 5.24× (+423.91%)</td>
+<td>Flag as unusual, not erroneous. Incorporation filing dated 11 Jul
+2016 suggests a potentially shorter first period (~264 days through 31
+Mar 2017 if that date represents the start). Actual operating/reporting
+period is unknown; do not annualize.</td>
+</tr>
+<tr class="even">
+<td>FY 2020–21 absent; S1129 filed 12 Jan 2021 but describes FY
+2019–20</td>
+<td>Preserve the missing FY and suppress YoY for FY 2020–21 and FY
+2021–22.</td>
+</tr>
+<tr class="odd">
+<td>S1239: FY 2023–24 revenue ₹8.91L and profit ₹0.77L, between ₹638L
+and ₹1124.6L revenue</td>
+<td>Possible unit error, not confirmed. Keep reported figures. Display a
+clear warning; do not silently substitute a value.</td>
+</tr>
+<tr class="even">
+<td>FY 2024–25 YoY +12521.77%</td>
+<td>Mathematically correct relative to reported FY 2023–24; label as
+affected by an uncertain base. Do not use as an unqualified
+headline.</td>
+</tr>
+<tr class="odd">
+<td>S1190 repayment filed 30 Jun 2019; S1102 registration filed 20 Jan
+2020; both Sample Bank, ₹120L</td>
+<td>Potential chronology discrepancy: repayment filing precedes
+registration filing by 204 days. Matching lender and amount does not
+prove the same loan. No debt balance, repayment status or default
+conclusion.</td>
+</tr>
+<tr class="even">
+<td>Only three annual returns present</td>
+<td>Treat as incomplete dataset coverage, not proof of non-filing or
+non-compliance.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sensitivity-of-unusual-change-flags">Sensitivity of
+unusual-change flags</h3>
+<p>For adjacent reported financial years with a positive previous
+revenue and nonnegative current revenue, flag when current/previous
+revenue ≥ threshold or ≤ 1/threshold.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Threshold</th>
+<th>Flagged FYs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3×</td>
+<td>2017–18, 2023–24, 2024–25</td>
+</tr>
+<tr class="even">
+<td>5×</td>
+<td>2017–18, 2023–24, 2024–25</td>
+</tr>
+<tr class="odd">
+<td>10×</td>
+<td>2023–24, 2024–25</td>
+</tr>
+</tbody>
+</table>
+<p>There are six evaluable consecutive-year changes. Use configurable
+thresholds (3× as an initial illustrative default); flags indicate
+unusual comparisons, not proof of data error. Eight observed accounting
+years are insufficient for a reliable historical statistical anomaly
+model.</p>
+<h3 id="fy-202324-unit-sensitivity-optional-explanatory-scenario">FY
+2023–24 unit sensitivity (optional explanatory scenario)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Interpretation</th>
+<th style="text-align: right;">Revenue (₹L)</th>
+<th style="text-align: right;">Profit (₹L)</th>
+<th style="text-align: right;">2023–24 YoY</th>
+<th style="text-align: right;">2024–25 YoY</th>
+<th style="text-align: right;">2023–24 margin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reported (lakhs)</td>
+<td style="text-align: right;">8.91</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">-98.60%</td>
+<td style="text-align: right;">+12521.77%</td>
+<td style="text-align: right;">8.64%</td>
+</tr>
+<tr class="even">
+<td>Hypothetical (crores)</td>
+<td style="text-align: right;">891.00</td>
+<td style="text-align: right;">77.00</td>
+<td style="text-align: right;">+39.66%</td>
+<td style="text-align: right;">+26.22%</td>
+<td style="text-align: right;">8.64%</td>
+</tr>
+</tbody>
+</table>
+<p>The alternative is an illustration only; it is not the official
+dataset and must not enter default charts or headline KPIs. Both values
+scale together, so identical margins do not verify the proposed unit
+correction. A genuine decline is possible. Change the reported value
+only after obtaining the original statement, its unit heading,
+confirmation of the relevant FY and, if needed, a verified revised
+filing.</p>
+<h2 id="4-chronological-business-narrative-filing-timeline">4.
+Chronological business narrative (filing timeline)</h2>
+<p>The dates below are filing dates, not necessarily actual transaction
+or effective dates. Account periods are separately identified.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Filing date</th>
+<th>Source</th>
+<th>Factual event / reported information</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>11 Jul 2016</td>
+<td>S1001</td>
+<td>Incorporation; capital ₹1L; directors Meera Joshi and Arvind
+Rao.</td>
+</tr>
+<tr class="even">
+<td>28 Oct / 26 Nov 2017</td>
+<td>S1014, S1015</td>
+<td>FY 2016–17: revenue ₹18.4L, loss ₹3.1L; two shareholders.</td>
+</tr>
+<tr class="odd">
+<td>30 Oct / 29 Nov 2018</td>
+<td>S1042, S1043</td>
+<td>FY 2017–18: revenue ₹96.4L, profit ₹4.1L; two shareholders.</td>
+</tr>
+<tr class="even">
+<td>15 Feb 2019</td>
+<td>S1077</td>
+<td>15,000 shares allotted; ₹45L raised; implied amount per share ₹300
+(not necessarily face value). Recipients unknown.</td>
+</tr>
+<tr class="odd">
+<td>30 Jun 2019</td>
+<td>S1190</td>
+<td>Loan repayment filed: ₹120L, Sample Bank. Relationship to S1102
+uncertain.</td>
+</tr>
+<tr class="even">
+<td>29 Oct 2019</td>
+<td>S1081</td>
+<td>FY 2018–19 revenue ₹214.7L, profit ₹18.2L; duplicate source record
+consolidated.</td>
+</tr>
+<tr class="odd">
+<td>20 Jan 2020</td>
+<td>S1102</td>
+<td>Loan registration filed: ₹120L, Sample Bank. Chronology discrepancy
+with S1190.</td>
+</tr>
+<tr class="even">
+<td>2 Dec 2020</td>
+<td>S1130, S1131</td>
+<td>Arvind Rao departure and Farah Khan appointment filed on the same
+day, during the FY for which Accounts are missing. No causal link
+established.</td>
+</tr>
+<tr class="odd">
+<td>12 Jan 2021</td>
+<td>S1129</td>
+<td>FY 2019–20 accounts: revenue ₹198.3L, loss ₹22.6L. Does not
+substitute for FY 2020–21 accounts.</td>
+</tr>
+<tr class="even">
+<td>27 Oct / 15 Dec 2022</td>
+<td>S1166, S1171</td>
+<td>FY 2021–22 accounts, then revised; latest reported revenue ₹412.9L
+and profit ₹29.8L.</td>
+</tr>
+<tr class="odd">
+<td>29 Oct / 28 Nov 2023</td>
+<td>S1204, S1205</td>
+<td>FY 2022–23 accounts: revenue ₹638L, profit ₹54L; five shareholders
+in annual return.</td>
+</tr>
+<tr class="even">
+<td>30 Oct 2024</td>
+<td>S1239</td>
+<td>FY 2023–24 reported revenue ₹8.91L, profit ₹0.77L; possible unit
+inconsistency.</td>
+</tr>
+<tr class="odd">
+<td>30 Oct 2025</td>
+<td>S1266</td>
+<td>FY 2024–25 revenue ₹1124.6L, profit ₹102.3L.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-financial-highlights-and-meaningful-comparisons">5. Financial
+highlights and meaningful comparisons</h2>
+<p><strong>Latest recorded FY (2024–25):</strong> ₹11.246 crore revenue,
+₹1.023 crore reported profit, 9.10% profit margin.</p>
+<p><strong>FY 2022–23 → FY 2024–25</strong> (direct endpoint comparison,
+independent of uncertain FY 2023–24):</p>
+<ul>
+<li>Revenue: ₹638L → ₹1124.6L; increase ₹486.6L (+76.27% over two
+years).</li>
+<li>Revenue CAGR: 32.77% annualized over the two-year interval; this is
+not a claim that actual yearly growth was smooth.</li>
+<li>Profit: ₹54L → ₹102.3L; increase ₹48.3L (+89.44% over two
+years).</li>
+<li>Profit margin: 8.46% → 9.10%, an increase of approximately 0.63
+percentage points (computed before rounding).</li>
+</ul>
+<p><strong>Earlier reported periods:</strong> losses in FY 2016–17
+(₹3.1L) and FY 2019–20 (₹22.6L). The next observed year, FY 2021–22,
+reports positive profit after revision, but FY 2020–21 performance is
+unknown.</p>
+<p><strong>Shareholders:</strong> 2 in FY 2016–17, 2 in FY 2017–18 and 5
+in FY 2022–23: +3 across five years from FY 2017–18, not a YoY change.
+The 2019 allotment cannot be linked to those additional shareholders
+without recipient/shareholding details.</p>
+<p><strong>Coverage:</strong> Accounting records for 8 of 9 FYs (88.89%;
+10 raw Accounts rows including one duplicate and one superseded filing).
+Annual returns for 3 of 9 FYs (33.33%); absent for FY 2018–19, 2019–20,
+2020–21, 2021–22, 2023–24 and 2024–25. Coverage refers only to supplied
+records, not statutory compliance.</p>
+<h2 id="6-assumptions-and-limitations">6. Assumptions and
+limitations</h2>
+<ul>
+<li>The company and financial figures are fictional; the website must
+identify this as demo/synthetic data.</li>
+<li>April–March FY and INR rupee/lakh/crore conventions are working
+assumptions. Financial-year labels are taken from source, not inferred
+from filing year.</li>
+<li>Submitted/registered/repaid/appointed dates refer to filing
+metadata; underlying effective or transaction dates are not available. A
+filing lag (days after FY end) is not a legal-deadline assessment.</li>
+<li>Accounts provide revenue and a generic profit amount, not a full set
+of financial statements. No balance sheet, cash flow, debt balance,
+profit definition, or complete ownership records are available.</li>
+<li>Missing records are absence from this dataset only. No conclusions
+about regulatory compliance, legal status, creditworthiness, insolvency,
+director-change causes or shareholder dilution.</li>
+<li>Matching loan lender and amount is an investigative lead, not a loan
+identity.</li>
+<li>Numerical conversions, changes and date differences were checked
+independently. Previous Pandas notebook cells/assertions were supplied
+but not executed in the available Python environment; run those tests in
+the development environment before relying on automated outputs.</li>
+</ul>
+<h2 id="7-website-behavior-and-edge-cases">7. Website behavior and edge
+cases</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Edge case</th>
+<th>Required behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Missing FY or numeric field</td>
+<td>Display “Not available”; retain chart gap, not a zero or an
+interpolated observation. Distinguish missing data from the absence of a
+field that is not applicable to a filing type.</td>
+</tr>
+<tr class="even">
+<td>Missing preceding FY</td>
+<td>Do not calculate YoY across the gap. Endpoint comparison over
+explicitly selected years is permitted if both endpoint values are
+valid.</td>
+</tr>
+<tr class="odd">
+<td>Zero revenue / denominator</td>
+<td>Zero current revenue after positive revenue gives −100% growth.
+Prior revenue of zero makes YoY undefined. Margin is undefined at zero
+revenue. Never show infinity or divide-by-zero.</td>
+</tr>
+<tr class="even">
+<td>Negative profit / revenue</td>
+<td>Preserve negative profit and negative margin when revenue is
+positive. Flag negative revenue for review and withhold standard
+margin/growth calculations using negative revenue.</td>
+</tr>
+<tr class="odd">
+<td>Unknown unit or malformed date/FY</td>
+<td>Do not silently assume a unit or date. Preserve the original and
+flag for review; do not calculate affected metrics.</td>
+</tr>
+<tr class="even">
+<td>Duplicate IDs</td>
+<td>Compare normalized content; only consolidate equivalent records.
+Conflicting records must remain flagged and unresolved.</td>
+</tr>
+<tr class="odd">
+<td>Revised accounts</td>
+<td>Show selected filing and revision status; allow inspection of
+original. Ambiguous revisions require review.</td>
+</tr>
+<tr class="even">
+<td>Suspected unit error</td>
+<td>Show reported figure and warning; any hypothetical value must be
+explicitly separate. Flag adjacent YoY calculations affected by this
+observation.</td>
+</tr>
+<tr class="odd">
+<td>Filing dates vs FY</td>
+<td>Use fiscal year for financial charts, filing timestamps for event
+chronology. Keep effective dates distinct when available.</td>
+</tr>
+<tr class="even">
+<td>Loan chronology / unclear event link</td>
+<td>Display both events and flag uncertainty; don't net loan amounts as
+outstanding debt or infer repayment of a specific loan.</td>
+</tr>
+<tr class="odd">
+<td>Annual returns / shareholder data</td>
+<td>Compute changes only between observed returns and label the
+interval; never fill missing shareholder counts. Do not infer compliance
+or ownership.</td>
+</tr>
+<tr class="even">
+<td>Small data / ambiguous history</td>
+<td>Keep the threshold configurable; do not convert flags into automatic
+corrections or a definitive risk score.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Acceptance criteria:</strong> 19 raw records remain intact;
+18 unique IDs; 9 FY rows, 8 observed account years and 3 observed
+annual-return years; revised FY 2021–22 amounts retained; FY 2023–24
+values unmodified; no YoY across FY 2020–21; 3×/5×/10× flags match the
+sensitivity table; two-year revenue growth remains 76.27% irrespective
+of the middle year.</p>
+</body>
+</html>

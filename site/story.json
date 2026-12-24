@@ -1,0 +1,83 @@
+{
+  "events": [
+    [
+      2016,
+      "The company starts with ₹1 lakh in capital",
+      "11 Jul · S1001 — The incorporation filing names Meera Joshi and Arvind Rao as directors."
+    ],
+    [
+      2017,
+      "A loss in the first reported year",
+      "28 Oct · S1014 — FY 2016–17 revenue was ₹18.4 lakh, with a ₹3.1 lakh loss.",
+      "26 Nov · S1015 — The annual return lists two shareholders."
+    ],
+    [
+      2018,
+      "The first reported profit",
+      "30 Oct · S1042 — FY 2017–18 revenue reached ₹96.4 lakh and profit was ₹4.1 lakh.",
+      "29 Nov · S1043 — The return still lists two shareholders."
+    ],
+    [
+      2019,
+      "₹45 lakh raised through new shares",
+      "15 Feb · S1077 — The company allotted 15,000 shares. The recipients are unknown.",
+      "30 Jun · S1190 — A repayment filing lists ₹1.2 crore with Sample Bank. The related loan is unclear.",
+      "29 Oct · S1081 — FY 2018–19 revenue more than doubled to ₹214.7 lakh. Profit reached ₹18.2 lakh."
+    ],
+    [
+      2020,
+      "A loan registration and a board change",
+      "20 Jan · S1102 — A ₹1.2 crore Sample Bank loan appears after the repayment filing. The two may concern different loans.",
+      "2 Dec · S1130 and S1131 — Filings record Arvind Rao leaving and Farah Khan joining the board."
+    ],
+    [
+      2021,
+      "Earlier accounts reveal a loss",
+      "12 Jan · S1129 — Revenue fell to ₹198.3 lakh in FY 2019–20, with a loss of ₹22.6 lakh. FY 2020–21 accounts are missing."
+    ],
+    [
+      2022,
+      "Profit returns in the next available accounts",
+      "27 Oct · S1166 — FY 2021–22 accounts showed ₹402.9 lakh revenue and ₹31.5 lakh profit.",
+      "15 Dec · S1171 — Revised accounts raised revenue to ₹412.9 lakh and lowered profit to ₹29.8 lakh."
+    ],
+    [
+      2023,
+      "Revenue passes ₹6 crore",
+      "29 Oct · S1204 — FY 2022–23 revenue reached ₹6.38 crore and profit was ₹54 lakh.",
+      "28 Nov · S1205 — The return lists five shareholders, up from two five years earlier. The records do not link this change to the allotment."
+    ],
+    [
+      2024,
+      "A sharp drop needs checking",
+      "30 Oct · S1239 — FY 2023–24 accounts list ₹8.91 lakh revenue and ₹0.77 lakh profit. The unit may be wrong."
+    ],
+    [
+      2025,
+      "Profit crosses ₹1 crore",
+      "30 Oct · S1266 — FY 2024–25 revenue reached ₹11.246 crore and profit was ₹1.023 crore, the highest reported figures in the series."
+    ]
+  ],
+  "notes": [
+    [
+      "Why compare revenue over two years?",
+      "S1239 lists ₹8.91 lakh revenue and ₹0.77 lakh profit. The drop could be real or the figures could be in crores. We kept lakhs pending the original statement. This makes both the 98.60% fall and the following 12,521.77% rise uncertain. Comparing FY 2022–23 directly with FY 2024–25 avoids that issue."
+    ],
+    [
+      "Which records are missing?",
+      "Accounts cover eight of nine financial years. S1129 was filed in 2021 for FY 2019–20. We left FY 2020–21 blank and skipped growth across the gap. Only three annual returns appear. Missing records alone cannot establish non-compliance."
+    ],
+    [
+      "How were duplicates and revisions handled?",
+      "Of 19 records, 18 have distinct IDs. Both S1081 entries refer to 29 October 2019 in different date formats and agree on amounts. We counted them once. We used S1171 because it is later and marked revised. The timeline preserves both versions."
+    ],
+    [
+      "Was the loan repaid before registration?",
+      "S1190 precedes S1102 by 204 days. The lender and amount match, but the filings may refer to different loans. Effective dates are unknown. We cannot establish a debt balance or repayment status."
+    ],
+    [
+      "How comparable are the figures?",
+      "One lakh equals 100,000 rupees and one crore equals 100 lakh. Margin divides reported profit by revenue. The definition of profit is unspecified. The first period may have been shorter than a year, so the 423.91% increase in FY 2017–18 needs context. We left the first year as reported."
+    ]
+  ]
+}
